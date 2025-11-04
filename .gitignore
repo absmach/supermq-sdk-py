@@ -107,6 +107,7 @@ celerybeat.pid
 .venv
 env/
 venv/
+magistralaVenv/
 ENV/
 env.bak/
 venv.bak/
@@ -134,3 +135,6 @@ dmypy.json
 
 # Pycharm files
 .idea/
+
+# PDF files
+*.pdf
