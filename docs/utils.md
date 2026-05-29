@@ -1,6 +1,6 @@
 <!-- markdownlint-disable -->
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/utils.py#L0"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/utils.py#L0"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 # <kbd>module</kbd> `utils`
 
@@ -9,14 +9,14 @@
 
 **Global Variables**
 ---------------
-- **ThingPrefix**
+- **ClientPrefix**
 - **BearerPrefix**
 - **CTJSON**
 - **CTJSONSenML**
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/utils.py#L10"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/utils.py#L10"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ## <kbd>function</kbd> `construct_header`
 

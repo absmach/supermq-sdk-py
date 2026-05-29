@@ -1,30 +1,32 @@
 import requests
 import json
 
-from mainflux import response
-from mainflux import errors
-from mainflux import utils
+from magistrala import response
+from magistrala import errors
+from magistrala import utils
+from magistrala.roles import Roles
 
 
 class Groups:
-    """Groups class provides the abstraction of the Mainflux groups service API.
+    """Groups class provides the abstraction of the Magistrala groups service API.
     
     Groups class provides the following functionality: create, get, get_all, parents, 
     children, update, members, memberships, assign, unassign, disable.
     
     Attributes:
-        URL: Mainflux groups service URL.
-        GROUPS_ENDPOINT: Mainflux groups service API endpoint.   
+        URL: Magistrala groups service URL.
+        GROUPS_ENDPOINT: Magistrala groups service API endpoint.   
     
     """
     GROUPS_ENDPOINT = "groups"
 
     def __init__(self, url: str):
         self.URL = url
+        self.__roles = Roles()
         """Initializes Groups API client with the provided URL.
         
            params:
-                url: Mainflux groups service URL.
+                url: Magistrala groups service URL.
                 
             returns:
                 Groups object.
@@ -50,7 +52,7 @@ class Groups:
             
         Usage::
         
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> group = {
             ...     "name": "groupName",
@@ -88,7 +90,7 @@ class Groups:
             
         Usage::
         
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> group_id = "group_id"
             >>> mf_resp = mfsdk.groups.get(group_id)
@@ -128,7 +130,7 @@ class Groups:
             
         Usage::
         
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> query_params = {
             ...     "offset": 0,
@@ -174,7 +176,7 @@ class Groups:
             
         Usage::
 
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> group_id = "group_id"
             >>> query_params = {
@@ -222,7 +224,7 @@ class Groups:
             
         Usage::
         
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> group_id = "group_id"
             >>> query_params = {
@@ -267,7 +269,7 @@ class Groups:
             
         Usage::
             
-                >>> from mainflux import sdk
+                >>> from magistrala import sdk
                 >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
                 >>> group_id = "group_id"
                 >>> group = {
@@ -313,7 +315,7 @@ class Groups:
             
         Usage::
         
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> group_id = "group_id"
             >>> query_params = {
@@ -360,7 +362,7 @@ class Groups:
             
         Usage::
             
-                >>> from mainflux import sdk
+                >>> from magistrala import sdk
                 >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
                 >>> member_id = "member_id"
                 >>> query_params = {
@@ -405,7 +407,7 @@ class Groups:
             
         Usage::
         
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> group_id = "group_id"
             >>> member_id = "member_id"
@@ -447,7 +449,7 @@ class Groups:
             
         Usage::
                 
-                    >>> from mainflux import sdk
+                    >>> from magistrala import sdk
                     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
                     >>> group_id = "group_id"
                     >>> members_ids = "members_ids"
@@ -483,7 +485,7 @@ class Groups:
             
         Usage::
             
-                >>> from mainflux import sdk
+                >>> from magistrala import sdk
                 >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
                 >>> group_id = "group_id"
                 >>> mf_resp = mfsdk.groups.disable(group_id)
@@ -500,3 +502,133 @@ class Groups:
                 errors.groups["disable"], http_resp.status_code
             )
         return mf_resp
+
+    def enable(self, group_id: str, token: str):
+        mf_resp = response.Response()
+        http_resp = requests.post(
+            self.URL + "/" + self.GROUPS_ENDPOINT + "/" + group_id + "/enable",
+            headers=utils.construct_header(token, utils.CTJSON),
+        )
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.groups["enable"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
+        return mf_resp
+
+    def delete(self, group_id: str, token: str):
+        mf_resp = response.Response()
+        http_resp = requests.delete(
+            self.URL + "/" + self.GROUPS_ENDPOINT + "/" + group_id,
+            headers=utils.construct_header(token, utils.CTJSON),
+        )
+        if http_resp.status_code != 204:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.groups["delete"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = "Group deleted successfully"
+        return mf_resp
+
+    # Role management
+
+    def list_available_actions(self, token: str):
+        return self.__roles.list_available_actions(
+            self.URL, self.GROUPS_ENDPOINT, token
+        )
+
+    def create_role(
+        self,
+        group_id: str,
+        role_name: str,
+        token: str,
+        optional_actions: list = None,
+        optional_members: list = None,
+    ):
+        return self.__roles.create_role(
+            self.URL,
+            self.GROUPS_ENDPOINT,
+            group_id,
+            role_name,
+            token,
+            optional_actions,
+            optional_members,
+        )
+
+    def list_roles(self, group_id: str, query_params: dict, token: str):
+        return self.__roles.list_roles(
+            self.URL, self.GROUPS_ENDPOINT, group_id, query_params, token
+        )
+
+    def get_role(self, group_id: str, role_id: str, token: str):
+        return self.__roles.get_role(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, token
+        )
+
+    def update_role(self, group_id: str, role_id: str, role: dict, token: str):
+        return self.__roles.update_role(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, role, token
+        )
+
+    def delete_role(self, group_id: str, role_id: str, token: str):
+        return self.__roles.delete_role(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, token
+        )
+
+    def add_role_actions(
+        self, group_id: str, role_id: str, actions: list, token: str
+    ):
+        return self.__roles.add_role_actions(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, actions, token
+        )
+
+    def list_role_actions(self, group_id: str, role_id: str, token: str):
+        return self.__roles.list_role_actions(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, token
+        )
+
+    def delete_role_actions(
+        self, group_id: str, role_id: str, actions: list, token: str
+    ):
+        return self.__roles.delete_role_actions(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, actions, token
+        )
+
+    def delete_all_role_actions(self, group_id: str, role_id: str, token: str):
+        return self.__roles.delete_all_role_actions(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, token
+        )
+
+    def add_role_members(
+        self, group_id: str, role_id: str, members: list, token: str
+    ):
+        return self.__roles.add_role_members(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, members, token
+        )
+
+    def list_role_members(
+        self, group_id: str, role_id: str, query_params: dict, token: str
+    ):
+        return self.__roles.list_role_members(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, query_params, token
+        )
+
+    def delete_role_members(
+        self, group_id: str, role_id: str, members: list, token: str
+    ):
+        return self.__roles.delete_role_members(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, members, token
+        )
+
+    def delete_all_role_members(self, group_id: str, role_id: str, token: str):
+        return self.__roles.delete_all_role_members(
+            self.URL, self.GROUPS_ENDPOINT, group_id, role_id, token
+        )
+
+    def list_members(self, group_id: str, query_params: dict, token: str):
+        return self.__roles.list_entity_members(
+            self.URL, self.GROUPS_ENDPOINT, group_id, query_params, token
+        )

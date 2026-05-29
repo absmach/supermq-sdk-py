@@ -1,6 +1,6 @@
 <!-- markdownlint-disable -->
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L0"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L0"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 # <kbd>module</kbd> `channels`
 
@@ -11,32 +11,32 @@
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L8"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L9"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ## <kbd>class</kbd> `Channels`
-Channels class provides the abstraction of the Mainflux Channels API. 
+Channels class provides the abstraction of the Magistrala Channels API. 
 
-Channels are used to connect things and users. They are used to send messages to things and  receive messages from things. Channels API provides the following functionalities: 
+Channels are used to connect clients and users. They are used to send messages to clients and  receive messages from clients. Channels API provides the following functionalities: 
     - create channel 
     - create multiple channels in a bulk 
     - get channel 
     - get all channels 
-    - get all channels to which a specific thing is connected to 
+    - get all channels to which a specific client is connected to 
     - update channel 
     - delete channel 
-    - identify thing  
+    - identify client  
 
 
 
 **Attributes:**
  
  - <b>`CHANNELS_ENDPOINT`</b> (str):  Channels API endpoint 
- - <b>`THINGS_ENDPOINT`</b> (str):  Things API endpoint 
+ - <b>`CLIENTS_ENDPOINT`</b> (str):  Clients API endpoint 
  - <b>`IDENTIFY_ENDPOINT`</b> (str):  Identify API endpoint 
 
 
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L32"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L33"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `__init__`
 
@@ -50,7 +50,7 @@ Initializes Channels class with the provided url
 
 **Args:**
  
- - <b>`url`</b> (str):  Mainflux Channels API URL 
+ - <b>`url`</b> (str):  Magistrala Channels API URL 
 
 
 
@@ -68,7 +68,65 @@ Initializes Channels class with the provided url
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L46"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L626"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `add_role_actions`
+
+```python
+add_role_actions(
+    domain_id: str,
+    channel_id: str,
+    role_id: str,
+    actions: list,
+    token: str
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L672"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `add_role_members`
+
+```python
+add_role_members(
+    domain_id: str,
+    channel_id: str,
+    role_id: str,
+    members: list,
+    token: str
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L450"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `connect_client`
+
+```python
+connect_client(
+    client_ids: list,
+    channel_id: str,
+    connection_types: list,
+    domain_id: str,
+    token: str
+)
+```
+
+Connects clients to a single channel. 
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L48"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `create`
 
@@ -90,7 +148,7 @@ params:  channel (dict): Channel entity to be created for example:  {  "name": "
 
 Usage: 
 
-``` from mainflux import sdk```
+``` from magistrala import sdk```
 
  - <b>`    >>> mfsdk = sdk.SDK(channels_url="http`</b>: //localhost:9000")
     >>> channel = {
@@ -103,7 +161,7 @@ Usage:
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L89"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L91"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `create_bulk`
 
@@ -127,7 +185,7 @@ params:  channels: list- Channel entities to be created for example:  [  {  "nam
 
 Usage: 
 
-``` from mainflux import sdk```
+``` from magistrala import sdk```
 
  - <b>`    >>> mfsdk = sdk.SDK(channels_url="http`</b>: //localhost:9000")
     >>> channels = [
@@ -146,7 +204,148 @@ Usage:
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L314"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L566"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `create_role`
+
+```python
+create_role(
+    domain_id: str,
+    channel_id: str,
+    role_name: str,
+    token: str,
+    optional_actions: list = None,
+    optional_members: list = None
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L406"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete`
+
+```python
+delete(channel_id: str, domain_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L661"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_all_role_actions`
+
+```python
+delete_all_role_actions(
+    domain_id: str,
+    channel_id: str,
+    role_id: str,
+    token: str
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L713"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_all_role_members`
+
+```python
+delete_all_role_members(
+    domain_id: str,
+    channel_id: str,
+    role_id: str,
+    token: str
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L537"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_parent_group`
+
+```python
+delete_parent_group(domain_id: str, channel_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L617"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_role`
+
+```python
+delete_role(domain_id: str, channel_id: str, role_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L649"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_role_actions`
+
+```python
+delete_role_actions(
+    domain_id: str,
+    channel_id: str,
+    role_id: str,
+    actions: list,
+    token: str
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L701"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_role_members`
+
+```python
+delete_role_members(
+    domain_id: str,
+    channel_id: str,
+    role_id: str,
+    members: list,
+    token: str
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L316"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `disable`
 
@@ -172,7 +371,7 @@ params:
 
 Usage: 
 
-``` from mainflux import sdk```
+``` from magistrala import sdk```
 
  - <b>`        >>> mfsdk = sdk.SDK(channels_url="http`</b>: //localhost:9000")
         >>> channel_id = "channel_id"
@@ -182,7 +381,39 @@ Usage:
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L147"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L481"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `disconnect_client`
+
+```python
+disconnect_client(
+    client_ids: list,
+    channel_id: str,
+    connection_types: list,
+    domain_id: str,
+    token: str
+)
+```
+
+Disconnects clients from a single channel. 
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L384"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `enable`
+
+```python
+enable(channel_id: str, domain_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L149"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `get`
 
@@ -204,7 +435,7 @@ params:   channel_id (str): Channel ID  token (str): User's token
 
 Usage: 
 
-``` from mainflux import sdk```
+``` from magistrala import sdk```
 
  - <b>`    >>> mfsdk = sdk.SDK(channels_url="http`</b>: //localhost:9000")
     >>> channel_id = "channel_id"
@@ -214,7 +445,7 @@ Usage:
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L181"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L183"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `get_all`
 
@@ -236,7 +467,7 @@ params:  query_params (dict): Query parameters for example:  {  "offset": 0,  "l
 
 Usage: 
 
-``` from mainflux import sdk```
+``` from magistrala import sdk```
 
  - <b>`    >>> mfsdk = sdk.SDK(channels_url="http`</b>: //localhost:9000")
     >>> query_params = {
@@ -251,19 +482,19 @@ Usage:
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L223"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L225"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
-### <kbd>method</kbd> `get_by_thing`
+### <kbd>method</kbd> `get_by_client`
 
 ```python
-get_by_thing(thing_id: str, query_params: dict, token: str)
+get_by_client(client_id: str, query_params: dict, token: str)
 ```
 
-Gets all channels to which a specific thing is connected to. 
+Gets all channels to which a specific client is connected to. 
 
-Provides a list of all the channels a thing is connected to when provided with a valid token and thing ID. 
+Provides a list of all the channels a client is connected to when provided with a valid token and client ID. 
 
-params:  thing_id (str): Thing ID  query_params (dict): Query parameters for example:  {  "offset": 0,  "limit": 10  }  token (str): User's token  
+params:  client_id (str): Client ID  query_params (dict): Query parameters for example:  {  "offset": 0,  "limit": 10  }  token (str): User's token  
 
 
 
@@ -273,35 +504,49 @@ params:  thing_id (str): Thing ID  query_params (dict): Query parameters for exa
 
 Usage: 
 
-``` from mainflux import sdk```
+``` from magistrala import sdk```
 
  - <b>`    >>> mfsdk = sdk.SDK(channels_url="http`</b>: //localhost:9000")
-    >>> thing_id = "thing_id"
+    >>> client_id = "client_id"
     >>> query_params = {
 
  - <b>`    ...    "offset"`</b>:  0,
 
  - <b>`    ...    "limit"`</b>:  10
     ... }
-    >>> mf_resp = mfsdk.channels.get_by_thing(thing_id, query_params, token)
+    >>> mf_resp = mfsdk.channels.get_by_client(client_id, query_params, token)
     >>> mf_resp
 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L349"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L596"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
-### <kbd>method</kbd> `identify_thing`
+### <kbd>method</kbd> `get_role`
 
 ```python
-identify_thing(thing_key: str)
+get_role(domain_id: str, channel_id: str, role_id: str, token: str)
 ```
 
-Validates thing's key and returns it's ID if key is valid 
 
-Uses a thing_key or secret to validate a thing and provide its information. 
 
-params:  thing_key (str): Thing's key  
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L351"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `identify_client`
+
+```python
+identify_client(client_key: str)
+```
+
+Validates client's key and returns it's ID if key is valid 
+
+Uses a client_key or secret to validate a client and provide its information. 
+
+params:  client_key (str): Client's key  
 
 
 
@@ -311,17 +556,112 @@ params:  thing_key (str): Thing's key
 
 Usage: 
 
-``` from mainflux import sdk    ```
+``` from magistrala import sdk    ```
 
  - <b>`    >>> mfsdk = sdk.SDK(channels_url="http`</b>: //localhost:9000")
-    >>> thing_key = "thing_key"
-    >>> mf_resp = mfsdk.channels.identify_thing(thing_key)
+    >>> client_key = "client_key"
+    >>> mf_resp = mfsdk.channels.identify_client(client_key)
     >>> mf_resp
 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/channels.py#L268"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L561"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_available_actions`
+
+```python
+list_available_actions(domain_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L724"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_members`
+
+```python
+list_members(domain_id: str, channel_id: str, query_params: dict, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L638"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_role_actions`
+
+```python
+list_role_actions(domain_id: str, channel_id: str, role_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L684"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_role_members`
+
+```python
+list_role_members(
+    domain_id: str,
+    channel_id: str,
+    role_id: str,
+    query_params: dict,
+    token: str
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L585"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_roles`
+
+```python
+list_roles(domain_id: str, channel_id: str, query_params: dict, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L512"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `set_parent_group`
+
+```python
+set_parent_group(
+    domain_id: str,
+    channel_id: str,
+    parent_group_id: str,
+    token: str
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L270"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `update`
 
@@ -343,7 +683,7 @@ params:  channel_id (str): Channel ID  channel (dict): Channel entity to be upda
 
 Usage: 
 
-``` from mainflux import sdk```
+``` from magistrala import sdk```
 
  - <b>`    >>> mfsdk = sdk.SDK(channels_url="http`</b>: //localhost:9000")
     >>> channel_id = "channel_id"
@@ -353,6 +693,40 @@ Usage:
     ... }
     >>> mf_resp = mfsdk.channels.update(channel_id, channel, token)
     >>> mf_resp
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L605"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `update_role`
+
+```python
+update_role(
+    domain_id: str,
+    channel_id: str,
+    role_id: str,
+    role: dict,
+    token: str
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/channels.py#L427"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `update_tags`
+
+```python
+update_tags(channel_id: str, channel: dict, domain_id: str, token: str)
+```
+
+
+
 
 
 

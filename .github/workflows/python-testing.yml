@@ -15,13 +15,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        python-version: [3.7, 3.9]
-        os: [windows-2022, ubuntu-22.04, macos-11]
+        python-version: ["3.10", "3.12"]
+        os: [windows-2022, ubuntu-22.04, macos-latest]
     steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v4
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
@@ -30,8 +30,8 @@ jobs:
         pip install flake8 pytest requests requests_mock coverage
     - name: Lint with flake8
       run: |
-        flake8 mainflux examples --count --exit-zero --max-complexity=10 --max-line-length=80 --statistics
+        flake8 magistrala examples --count --exit-zero --max-complexity=10 --max-line-length=80 --statistics
     - name: Test with pytest
       run: |
         pytest tests
-        coverage run --source=mainflux -m pytest -v tests && coverage report -m
+        coverage run --source=magistrala -m pytest -v tests && coverage report -m

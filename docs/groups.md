@@ -1,6 +1,6 @@
 <!-- markdownlint-disable -->
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L0"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L0"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 # <kbd>module</kbd> `groups`
 
@@ -11,10 +11,10 @@
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L9"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L10"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ## <kbd>class</kbd> `Groups`
-Groups class provides the abstraction of the Mainflux groups service API. 
+Groups class provides the abstraction of the Magistrala groups service API. 
 
 Groups class provides the following functionality: create, get, get_all, parents,  children, update, members, memberships, assign, unassign, disable. 
 
@@ -22,10 +22,10 @@ Groups class provides the following functionality: create, get, get_all, parents
 
 **Attributes:**
  
- - <b>`URL`</b>:  Mainflux groups service URL. 
- - <b>`GROUPS_ENDPOINT`</b>:  Mainflux groups service API endpoint.    
+ - <b>`URL`</b>:  Magistrala groups service URL. 
+ - <b>`GROUPS_ENDPOINT`</b>:  Magistrala groups service API endpoint.    
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L22"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L23"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `__init__`
 
@@ -42,7 +42,35 @@ __init__(url: str)
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L388"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L581"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `add_role_actions`
+
+```python
+add_role_actions(group_id: str, role_id: str, actions: list, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L605"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `add_role_members`
+
+```python
+add_role_members(group_id: str, role_id: str, members: list, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L390"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `assign`
 
@@ -65,11 +93,11 @@ params:  group_id: str - group id  member_id: str - member id  member_type: list
 Usage:
 ``` 
 
-    >>> from mainflux import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> member_id = "member_id"     >>> member_type = [     ...     "m_read", "m_write", "m_admin"     ... ]     >>> mf_resp = mfsdk.groups.assign(group_id, member_id, member_type)     >>> mf_resp 
+    >>> from magistrala import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> member_id = "member_id"     >>> member_type = [     ...     "m_read", "m_write", "m_admin"     ... ]     >>> mf_resp = mfsdk.groups.assign(group_id, member_id, member_type)     >>> mf_resp 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L203"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L205"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `children`
 
@@ -92,11 +120,11 @@ params:  group_id: str - group id of the parent group in question.  query_params
 Usage:
 ``` 
 
-    >>> from mainflux import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> query_params = {     ...     "offset": 0,     ...     "limit": 10,     ... }     >>> mf_resp = mfsdk.groups.children(group_id, query_params)     >>> mf_resp 
+    >>> from magistrala import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> query_params = {     ...     "offset": 0,     ...     "limit": 10,     ... }     >>> mf_resp = mfsdk.groups.children(group_id, query_params)     >>> mf_resp 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L35"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L37"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `create`
 
@@ -119,11 +147,115 @@ params:  group: dict - group information for example:  {  "name": "groupName",  
 Usage:
 ``` 
 
-    >>> from mainflux import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group = {     ...     "name": "groupName",     ... }     >>> mf_resp = mfsdk.groups.create(group)     >>> mf_resp 
+    >>> from magistrala import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group = {     ...     "name": "groupName",     ... }     >>> mf_resp = mfsdk.groups.create(group)     >>> mf_resp 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L471"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L543"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `create_role`
+
+```python
+create_role(
+    group_id: str,
+    role_name: str,
+    token: str,
+    optional_actions: list = None,
+    optional_members: list = None
+)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L521"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete`
+
+```python
+delete(group_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L600"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_all_role_actions`
+
+```python
+delete_all_role_actions(group_id: str, role_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L626"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_all_role_members`
+
+```python
+delete_all_role_members(group_id: str, role_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L576"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_role`
+
+```python
+delete_role(group_id: str, role_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L593"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_role_actions`
+
+```python
+delete_role_actions(group_id: str, role_id: str, actions: list, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L619"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `delete_role_members`
+
+```python
+delete_role_members(group_id: str, role_id: str, members: list, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L473"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `disable`
 
@@ -144,11 +276,25 @@ params:  group_id: str - group id  user_token: str - token used to delete a grou
  - <b>`mf_resp`</b>:  response.Response - response object 
 
 Usage:
-```               >>> from mainflux import sdk          >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")          >>> group_id = "group_id"          >>> mf_resp = mfsdk.groups.disable(group_id)          >>> mf_resp 
+```               >>> from magistrala import sdk          >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")          >>> group_id = "group_id"          >>> mf_resp = mfsdk.groups.disable(group_id)          >>> mf_resp 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L76"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L506"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `enable`
+
+```python
+enable(group_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L78"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `get`
 
@@ -171,11 +317,11 @@ params:   group_id: str - group id  token: str - token used to get a group.
 Usage:
 ``` 
 
-    >>> from mainflux import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> mf_resp = mfsdk.groups.get(group_id)     >>> mf_resp 
+    >>> from magistrala import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> mf_resp = mfsdk.groups.get(group_id)     >>> mf_resp 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L111"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L113"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `get_all`
 
@@ -198,11 +344,95 @@ params:  query_params: dict - query parameters for example:  {  "offset": 0,  "l
 Usage:
 ``` 
 
-    >>> from mainflux import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> query_params = {     ...     "offset": 0,     ...     "limit": 10,     ... }     >>> mf_resp = mfsdk.groups.get_all(query_params)     >>> mf_resp 
+    >>> from magistrala import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> query_params = {     ...     "offset": 0,     ...     "limit": 10,     ... }     >>> mf_resp = mfsdk.groups.get_all(query_params)     >>> mf_resp 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L294"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L566"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `get_role`
+
+```python
+get_role(group_id: str, role_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L538"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_available_actions`
+
+```python
+list_available_actions(token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L631"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_members`
+
+```python
+list_members(group_id: str, query_params: dict, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L588"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_role_actions`
+
+```python
+list_role_actions(group_id: str, role_id: str, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L612"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_role_members`
+
+```python
+list_role_members(group_id: str, role_id: str, query_params: dict, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L561"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `list_roles`
+
+```python
+list_roles(group_id: str, query_params: dict, token: str)
+```
+
+
+
+
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L296"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `members`
 
@@ -225,11 +455,11 @@ params:   group_id: str - group id  query_params: dict - query parameters for ex
 Usage:
 ``` 
 
-    >>> from mainflux import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> query_params = {     ...     "offset": 0,     ...     "limit": 10,     ... }     >>> mf_resp = mfsdk.groups.members(group_id, query_params)     >>> mf_resp        
+    >>> from magistrala import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> query_params = {     ...     "offset": 0,     ...     "limit": 10,     ... }     >>> mf_resp = mfsdk.groups.members(group_id, query_params)     >>> mf_resp        
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L341"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L343"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `memberships`
 
@@ -250,11 +480,11 @@ params:   member_id: str - user id  query_params: dict - query parameters for ex
  - <b>`mf_resp`</b>:  response.Response - response object 
 
 Usage:
-```               >>> from mainflux import sdk          >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")          >>> member_id = "member_id"          >>> query_params = {          ...     "offset": 0,          ...     "limit": 10,          ... }          >>> mf_resp = mfsdk.groups.memberships(member_id, query_params)          >>> mf_resp     
+```               >>> from magistrala import sdk          >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")          >>> member_id = "member_id"          >>> query_params = {          ...     "offset": 0,          ...     "limit": 10,          ... }          >>> mf_resp = mfsdk.groups.memberships(member_id, query_params)          >>> mf_resp     
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L155"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L157"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `parents`
 
@@ -277,11 +507,11 @@ params:   group_id: str - group id of the child group in question.  query_params
 Usage:
 ``` 
 
-    >>> from mainflux import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> query_params = {     ...     "offset": 0,     ...     "limit": 10,     ... }     >>> mf_resp = mfsdk.groups.parents(group_id, query_params)     >>> mf_resp 
+    >>> from magistrala import sdk     >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")     >>> group_id = "group_id"     >>> query_params = {     ...     "offset": 0,     ...     "limit": 10,     ... }     >>> mf_resp = mfsdk.groups.parents(group_id, query_params)     >>> mf_resp 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L434"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L436"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `unassign`
 
@@ -302,11 +532,11 @@ params:  group_id: str - group id  token: str - token used to delete a user's po
  - <b>`mf_resp`</b>:  response.Response - response object 
 
 Usage:
-```                        >>> from mainflux import sdk              >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")              >>> group_id = "group_id"              >>> members_ids = "members_ids"              >>> mf_resp = mfsdk.groups.unassign(group_id, members_ids)              >>> mf_resp 
+```                        >>> from magistrala import sdk              >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")              >>> group_id = "group_id"              >>> members_ids = "members_ids"              >>> mf_resp = mfsdk.groups.unassign(group_id, members_ids)              >>> mf_resp 
 
 ---
 
-<a href="https://github.com/mainflux/sdk-py/blob/main/mainflux/groups.py#L250"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L252"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### <kbd>method</kbd> `update`
 
@@ -329,7 +559,21 @@ params:  group_id: str - group id  group: dict - group information for example: 
  - <b>`mf_resp`</b>:  response.Response - response object 
 
 Usage:
-```               >>> from mainflux import sdk          >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")          >>> group_id = "group_id"          >>> group = {          ...     "name": "groupName",          ... }          >>> mf_resp = mfsdk.groups.update(group_id, group)          >>> mf_resp 
+```               >>> from magistrala import sdk          >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")          >>> group_id = "group_id"          >>> group = {          ...     "name": "groupName",          ... }          >>> mf_resp = mfsdk.groups.update(group_id, group)          >>> mf_resp 
+
+---
+
+<a href="https://github.com/absmach/supermq-sdk-py/blob/main/magistrala/groups.py#L571"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### <kbd>method</kbd> `update_role`
+
+```python
+update_role(group_id: str, role_id: str, role: dict, token: str)
+```
+
+
+
+
 
 
 

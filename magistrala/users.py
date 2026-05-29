@@ -1,9 +1,9 @@
 import requests
 import json
 
-from mainflux import response
-from mainflux import errors
-from mainflux import utils
+from magistrala import response
+from magistrala import errors
+from magistrala import utils
 
 
 class Users:
@@ -55,7 +55,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> user = {
             ...     "name": "example",
@@ -91,7 +91,7 @@ class Users:
         params: 
             user: a dict with the user information and password for example: 
             {"credentials":{
-                "identity": "user@mainflux.com",
+                "identity": "user@magistrala.com",
                 "secret": "12345678"
                 }
             }
@@ -100,10 +100,10 @@ class Users:
         
         Usage:: 
         
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> credentials= {
-            ...         "identity": "user@mainflux.com",
+            ...         "identity": "user@magistrala.com",
             ...         "secret": "12345678"
             ... }
             >>> mf_resp = mfsdk.users.login(credentials)
@@ -135,7 +135,7 @@ class Users:
         
         Usage:: 
 
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> mf_resp = mfsdk.users.refresh_token(refresh_token)
             >>> mf_resp
@@ -169,7 +169,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> user_id = "886b4266-77d1-4258-abae-2931fb4f16de"
             >>> token = ""
@@ -210,7 +210,7 @@ class Users:
         
         Usage::
 
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> query_params = {
             ...     "offset" : 0, "limit" : 10
@@ -258,7 +258,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> user = {
             ...     "name": "example",
@@ -311,7 +311,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> user = {
             ...    "name": "example",
@@ -369,7 +369,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> user = {
             ...     "name": "example",
@@ -418,7 +418,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> user = {
             ...     "name": "example",
@@ -459,7 +459,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             ... old_secret = 12345678
             ... new_secret = 87654321
@@ -500,7 +500,7 @@ class Users:
         
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             ... email = admin@example.com
             ... url = stp@gmail.com
@@ -540,7 +540,7 @@ class Users:
         
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             ... password = 234567
             ... confirm_password = 234567
@@ -580,7 +580,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> user_id= "886b4266-77d1-4258-abae-2931fb4f16de"
             >>> mf_resp = mfsdk.users.enable(user_id, user_token)
@@ -612,7 +612,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> user_id= "886b4266-77d1-4258-abae-2931fb4f16de"
             >>> mf_resp = mfsdk.users.disable(user_id, user_token)
@@ -654,7 +654,7 @@ class Users:
 
         Usage::
             
-            >>> from mainflux import sdk
+            >>> from magistrala import sdk
             >>> mfsdk = sdk.SDK(users_url="http://localhost:9002")
             >>> access_request = {
             ...     "subject": "<user_id>",
@@ -678,4 +678,208 @@ class Users:
             )
         else:
             mf_resp.value = "True"
+        return mf_resp
+
+    def get_profile(self, token: str):
+        mf_resp = response.Response()
+        http_resp = requests.get(
+            self.URL + "/" + self.USERS_ENDPOINT + "/profile",
+            headers=utils.construct_header(token, utils.CTJSON),
+        )
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["get"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
+        return mf_resp
+
+    def search(self, query_params: dict, token: str):
+        mf_resp = response.Response()
+        http_resp = requests.get(
+            self.URL + "/" + self.USERS_ENDPOINT + "/search",
+            headers=utils.construct_header(token, utils.CTJSON),
+            params=query_params,
+        )
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["get_all"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
+        return mf_resp
+
+    def delete(self, user_id: str, token: str):
+        mf_resp = response.Response()
+        http_resp = requests.delete(
+            self.URL + "/" + self.USERS_ENDPOINT + "/" + user_id,
+            headers=utils.construct_header(token, utils.CTJSON),
+        )
+        if http_resp.status_code != 204:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["delete"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = "User deleted successfully"
+        return mf_resp
+
+    def update_username(self, user: dict, token: str):
+        http_resp = requests.patch(
+            self.URL + "/" + self.USERS_ENDPOINT + "/" + user["id"] + "/username",
+            headers=utils.construct_header(token, utils.CTJSON),
+            json=user,
+        )
+        mf_resp = response.Response()
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["update"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
+        return mf_resp
+
+    def update_profile_picture(self, user: dict, token: str):
+        http_resp = requests.patch(
+            self.URL
+            + "/"
+            + self.USERS_ENDPOINT
+            + "/"
+            + user["id"]
+            + "/profile-picture",
+            headers=utils.construct_header(token, utils.CTJSON),
+            json=user,
+        )
+        mf_resp = response.Response()
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["update"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
+        return mf_resp
+
+    def update_role(self, user: dict, token: str):
+        http_resp = requests.patch(
+            self.URL + "/" + self.USERS_ENDPOINT + "/" + user["id"] + "/role",
+            headers=utils.construct_header(token, utils.CTJSON),
+            json=user,
+        )
+        mf_resp = response.Response()
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["update"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
+        return mf_resp
+
+    def send_verification(self, token: str):
+        mf_resp = response.Response()
+        http_resp = requests.post(
+            self.URL + "/" + self.USERS_ENDPOINT + "/emails/verification-request",
+            headers=utils.construct_header(token, utils.CTJSON),
+        )
+        if http_resp.status_code != 204:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["send_verification"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = "Verification email sent"
+        return mf_resp
+
+    def verify_email(self, token: str):
+        mf_resp = response.Response()
+        http_resp = requests.post(
+            self.URL + "/" + self.USERS_ENDPOINT + "/emails/verify",
+            headers=utils.construct_header(token, utils.CTJSON),
+        )
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["verify_email"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
+        return mf_resp
+
+    def list_groups(
+        self, user_id: str, domain_id: str, query_params: dict, token: str
+    ):
+        mf_resp = response.Response()
+        http_resp = requests.get(
+            self.URL
+            + "/"
+            + domain_id
+            + "/"
+            + self.USERS_ENDPOINT
+            + "/"
+            + user_id
+            + "/groups",
+            headers=utils.construct_header(token, utils.CTJSON),
+            params=query_params,
+        )
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["get_all"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
+        return mf_resp
+
+    def list_clients(
+        self, user_id: str, domain_id: str, query_params: dict, token: str
+    ):
+        mf_resp = response.Response()
+        http_resp = requests.get(
+            self.URL
+            + "/"
+            + domain_id
+            + "/"
+            + self.USERS_ENDPOINT
+            + "/"
+            + user_id
+            + "/clients",
+            headers=utils.construct_header(token, utils.CTJSON),
+            params=query_params,
+        )
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["get_all"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
+        return mf_resp
+
+    def list_channels(
+        self, user_id: str, domain_id: str, query_params: dict, token: str
+    ):
+        mf_resp = response.Response()
+        http_resp = requests.get(
+            self.URL
+            + "/"
+            + domain_id
+            + "/"
+            + self.USERS_ENDPOINT
+            + "/"
+            + user_id
+            + "/channels",
+            headers=utils.construct_header(token, utils.CTJSON),
+            params=query_params,
+        )
+        if http_resp.status_code != 200:
+            mf_resp.error.status = 1
+            mf_resp.error.message = errors.handle_error(
+                errors.users["get_all"], http_resp.status_code
+            )
+        else:
+            mf_resp.value = http_resp.json()
         return mf_resp
